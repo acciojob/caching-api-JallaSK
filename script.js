@@ -5,7 +5,7 @@ const cache = new Map();
 
 const fetchData = async () => {
 
-    const cacheKey = "financialmarketdata";
+    const cacheKey = "financial-data";
 
     const cachedData = cache.get(cacheKey);
 
@@ -16,7 +16,20 @@ const fetchData = async () => {
 
     console.log("Making API call");
 
-    const response = await fetch("https://financialmarketdata.p.rapidapi.com");
+const response = await fetch(
+    "https://financialmarketdata.p.rapidapi.com/ACTUAL_ENDPOINT?PARAMETERS",
+    {
+        method: "GET",
+        headers: {
+            "X-RapidAPI-Key": "YOUR_API_KEY",
+            "X-RapidAPI-Host": "financialmarketdata.p.rapidapi.com"
+        }
+    }
+);
+
+    if (!response.ok) {
+        throw new Error("API request failed: " + response.status);
+    }
 
     const data = await response.json();
 
@@ -27,13 +40,4 @@ const fetchData = async () => {
 
     return data;
 };
-
-const displayData = (data) => {
-    resultsDiv.textContent = JSON.stringify(data);
-};
-
-fetchButton.addEventListener("click", async () => {
-    const data = await fetchData();
-    displayData(data);
-});
 
