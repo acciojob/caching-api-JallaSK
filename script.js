@@ -1,4 +1,3 @@
-
 const fetchButton = document.getElementById("fetch-button");
 const resultsDiv = document.getElementById("results");
 
@@ -6,11 +5,10 @@ const cache = new Map();
 
 const fetchData = async () => {
 
-    const cacheKey = "opentdb-amount-3";
+    const cacheKey = "financialmarketdata";
 
     const cachedData = cache.get(cacheKey);
 
-    // Check whether valid cached data exists
     if (cachedData && Date.now() - cachedData.timestamp < 60000) {
         console.log("Serving data from cache");
         return cachedData.data;
@@ -18,7 +16,7 @@ const fetchData = async () => {
 
     console.log("Making API call");
 
-    const response = await fetch("financialmarketdata.p.rapidapi.com");
+    const response = await fetch("https://financialmarketdata.p.rapidapi.com");
 
     const data = await response.json();
 
@@ -31,8 +29,7 @@ const fetchData = async () => {
 };
 
 const displayData = (data) => {
-    const question = data.results[0].question;
-    resultsDiv.textContent = question;
+    resultsDiv.textContent = JSON.stringify(data);
 };
 
 fetchButton.addEventListener("click", async () => {
