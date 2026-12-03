@@ -18,7 +18,7 @@ const fetchData = async () => {
 
     console.log("Making API call");
 
-    const response = await fetch("https://opentdb.com/api.php?amount=3");
+    const response = await fetch("financialmarketdata.p.rapidapi.com");
 
     const data = await response.json();
 
